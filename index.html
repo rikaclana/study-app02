@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>こころ検定2級　試験対策_精神医科学基礎02−1</title>
+<style>
+  :root {
+    --crimson: #9f1239;
+    --crimson-dark: #881337;
+    --crimson-mid: #be123c;
+    --crimson-soft: #fff1f2;
+    --crimson-border: #fecdd3;
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e5e7eb;
+    --ok: #059669;
+    --ok-bg: #ecfdf5;
+    --ng: #dc2626;
+    --ng-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--crimson);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .topbar-title { font-size: 0.88rem; font-weight: 700; line-height: 1.25; }
+  .topbar-sub { font-size: 0.72rem; color: var(--muted); }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 16px; }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--crimson-dark), var(--crimson-mid));
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(136, 19, 55, 0.18);
+  }
+  .hero::after {
+    content: "!";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 7rem;
+    font-weight: 900;
+    opacity: 0.14;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.01em; margin-bottom: 6px; }
+  .hero p { font-size: 0.88rem; opacity: 0.94; max-width: 620px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .kpi-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+  .kpi-value { font-size: 1.65rem; font-weight: 800; color: var(--ok); }
+  .kpi-value span { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+
+  .section-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--crimson-mid);
+  }
+  .mastery-chip {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--crimson);
+    background: var(--crimson-soft);
+    border: 1px solid var(--crimson-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .random-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .random-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  .rand-btn {
+    border: 1.5px solid var(--crimson-border);
+    background: var(--crimson-soft);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 16px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .rand-btn:hover { border-color: var(--crimson-mid); transform: translateY(-1px); }
+  .rand-btn .num { font-size: 1.25rem; font-weight: 800; color: var(--crimson); }
+  .rand-btn .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .rand-btn.primary-fill {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+  }
+  .rand-btn.primary-fill .num,
+  .rand-btn.primary-fill .sub { color: #fff; }
+
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .chapter-grid { grid-template-columns: 1fr; }
+  }
+  .chapter-btn {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chapter-btn:hover { border-color: var(--crimson-mid); background: var(--crimson-soft); }
+  .chapter-name { font-size: 0.92rem; font-weight: 700; }
+  .chapter-pill {
+    background: var(--crimson-soft);
+    color: var(--crimson);
+    border: 1px solid var(--crimson-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .review-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .review-btn {
+    background: var(--crimson);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .review-btn:disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: default;
+  }
+  .reset-wrap { text-align: center; margin-top: 8px; margin-bottom: 24px; }
+  .reset-link {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .quiz-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .bar-bg { height: 7px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .bar-fill { height: 100%; background: var(--crimson-mid); width: 0%; transition: width 0.25s ease; }
+  .q-text { font-size: 1.08rem; font-weight: 700; min-height: 76px; margin-bottom: 18px; }
+  .ox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ox-btn {
+    padding: 18px;
+    font-size: 1.75rem;
+    font-weight: 800;
+    border-radius: 14px;
+    border: 2px solid var(--crimson-border);
+    background: #fff;
+    color: var(--crimson);
+    cursor: pointer;
+  }
+  .ox-btn.x-btn { border-color: #fecaca; color: var(--ng); }
+  .ox-btn:disabled { opacity: 0.55; cursor: default; }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    display: none;
+  }
+  .feedback.ok { background: var(--ok-bg); border: 1px solid #a7f3d0; color: #065f46; }
+  .feedback.ng { background: var(--ng-bg); border: 1px solid #fecaca; color: #991b1b; }
+  .feedback-exp { font-size: 0.9rem; color: var(--text); margin-top: 4px; }
+
+  .btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    border-radius: 12px;
+    border: none;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--crimson); color: #fff; }
+  .btn-secondary { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+
+  .result-item { border-top: 1px solid var(--border); padding: 12px 0; font-size: 0.88rem; }
+  .result-item:first-child { border-top: none; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-badge">心</div>
+  <div>
+    <div class="topbar-title">こころ検定2級 試験対策</div>
+    <div class="topbar-sub">精神医科学基礎02−1（全230問）</div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- ホーム画面 -->
+  <div id="home-view">
+    <div class="hero">
+      <div class="hero-pill">○×クイズ形式 試験対策アプリ</div>
+      <h1>こころ検定2級　試験対策_精神医科学基礎02−1</h1>
+      <p>第01章〜第06章のテキストと小テストを徹底網羅した全230問。スキマ時間の反復学習で合格を目指しましょう。</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">累計回答数</div>
+        <div class="kpi-value" id="kpi-answered">0<span>問</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">累計正答率</div>
+        <div class="kpi-value" id="kpi-rate">0<span>%</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">要復習（誤答）</div>
+        <div class="kpi-value" id="kpi-wrong" style="color:var(--crimson);">0<span>問</span></div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-title">全230問からランダム出題</div>
+        <div class="mastery-chip" id="mastery-chip">習得率 0%（0/230）</div>
+      </div>
+      <div class="random-grid">
+        <button class="rand-btn" type="button" data-count="10">
+          <div class="num">10問</div>
+          <div class="sub">サクッと確認</div>
+        </button>
+        <button class="rand-btn" type="button" data-count="20">
+          <div class="num">20問</div>
+          <div class="sub">標準セット</div>
+        </button>
+        <button class="rand-btn" type="button" data-count="50">
+          <div class="num">50問</div>
+          <div class="sub">じっくり演習</div>
+        </button>
+        <button class="rand-btn primary-fill" type="button" data-count="230">
+          <div class="num">全230問</div>
+          <div class="sub">完全制覇</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-title">章別に出題（苦手克服）</div>
+      </div>
+      <div class="chapter-grid" id="chapter-grid"></div>
+    </div>
+
+    <div class="section-card">
+      <div class="review-row">
+        <div>
+          <div class="section-title" style="margin-bottom:2px;">間違えた問題だけ復習</div>
+          <div style="font-size:0.82rem; color:var(--muted);">過去に誤答した問題を抽出して出題します。正解するとリストから外れます。</div>
+        </div>
+        <button class="review-btn" id="review-btn" type="button" disabled>誤答はありません</button>
+      </div>
+    </div>
+
+    <div class="reset-wrap">
+      <button class="reset-link" id="reset-btn" type="button">学習履歴・誤答データをリセットする</button>
+    </div>
+  </div>
+
+  <!-- クイズ画面 -->
+  <div id="quiz-view" class="hidden">
+    <div class="section-card">
+      <div class="quiz-meta">
+        <span class="chapter-pill" id="q-ch">第01章</span>
+        <span id="q-num">1 / 20</span>
+        <button class="reset-link" id="home-btn" type="button">ホームへ戻る</button>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="q-bar"></div></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="ox-grid">
+        <button class="ox-btn" id="btn-o" type="button">◯</button>
+        <button class="ox-btn x-btn" id="btn-x" type="button">×</button>
+      </div>
+      <div class="feedback" id="feedback">
+        <div style="font-weight:800;" id="fb-title"></div>
+        <div class="feedback-exp" id="fb-exp"></div>
+      </div>
+      <button class="btn btn-primary hidden" id="next-btn" type="button">次の問題へ</button>
+    </div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result-view" class="hidden">
+    <div class="section-card" style="text-align:center;">
+      <div style="font-size:0.88rem; color:var(--muted);">演習結果</div>
+      <div style="font-size:2.1rem; font-weight:800; color:var(--crimson); margin:6px 0;" id="res-score">0 / 20</div>
+      <div style="font-size:0.9rem; color:var(--muted);" id="res-rate">正答率 0%</div>
+      <button class="btn btn-primary" id="res-home-btn" type="button">ホームへ戻る</button>
+    </div>
+    <div class="section-card" id="res-list"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const CHAPTERS = [
+    { id: "第01章", label: "第01章 精神医学" },
+    { id: "第02章", label: "第02章 精神疾患（知覚・認知・感情・行動）" },
+    { id: "第03章", label: "第03章 発達心理学" },
+    { id: "第04章", label: "第04章 精神疾患（発達・睡眠・摂食・性格）" },
+    { id: "第05章", label: "第05章 心身症・心気症・その他の精神疾患" },
+    { id: "第06章", label: "第06章 向精神薬の基礎知識" }
+  ];
+
+  const RAW_CHAPTER_ITEMS = {
+    "第01章": [
+      ["日本において、法律上、疾患の診断と薬物の処方を決定できるのは医師免許を持つ者のみである。", true, "小テスト第1問準拠。"],
+      ["患者の家族歴や職場の対人関係などは社会的要因に分類される。", true, "小テスト第2問準拠。"],
+      ["精神疾患の予防・早期発見・社会復帰を中心に地域全体のメンタルヘルスを扱う分野は精神衛生学である。", true, "小テスト第3問準拠。"],
+      ["精神医学的リハビリテーションは、生活者としての自立とエンパワメントを図る。", true, "小テスト第4問準拠。"],
+      ["向精神薬の薬理作用や臨床効果を研究する分野は精神薬理学である。", true, "小テスト第5問準拠。"],
+      ["QOLは医療者の客観的評価のみで測定し、患者の主観は含めない。", false, "主観と客観の両面から評価します。"],
+      ["近代精神医学の創始者として第1の革命を担ったのはフィリップ・ピネルである。", true, "鎖からの解放と病院改革を行いました。"],
+      ["精神分析の創始と精神分析療法の確立は第2の革命に位置づけられる。", true, "ジークムント・フロイトの業績です。"],
+      ["来談者中心療法は過去と無意識のみにアプローチする手法である。", false, "カール・ロジャーズは現在と意識に焦点を当てます。"],
+      ["ロボトミーは服用中止で元に戻る非侵襲的手法である。", false, "脳の前頭葉を切除する侵襲的手法です。"],
+      ["コミュニティ心理学は第3の革命に位置づけられる。", true, "地域介入や予防を重視します。"],
+      ["DSMは世界保健機関（WHO）が作成した診断マニュアルである。", false, "DSMはAPA、ICDはWHOが作成します。"],
+      ["DSM-5の日本語版は2014年6月に出版された。", true, "2013年の英語版に続き出版されました。"],
+      ["DSM-5日本語版では「障害」の代わりに「症」を用いる変更がなされた。", true, "パニック障害→パニック症などです。"],
+      ["DSM-5日本語版では「精神遅滞」が「知的能力障害」に改められた。", true, "生活全般への影響を考慮しています。"],
+      ["かつての「精神分裂病」は現在「統合失調症」と呼ばれている。", true, "偏見・誤認の低減が目的です。"],
+      ["向精神薬は主に中枢神経系に作用する。", true, "脳・神経・神経伝達物質に作用します。"],
+      ["DSM-5では各精神疾患間の境界線は曖昧であるという知見が反映されている。", true, "症状の重複が見られます。"],
+      ["精神衛生学は発達心理学的観点からもメンタルヘルスを検討する。", true, "第01章の解説通りです。"],
+      ["精神医学的リハビリテーションの最終目標は全人間的復権である。", true, "QOL向上に伴う権利の回復です。"],
+      ["1700年代には科学的根拠に基づく治療法が確立されていた。", false, "当時は鎖でつなぐなど非人道的対応が行われていました。"],
+      ["DSM-Iは1980年に初版が出版された。", false, "初版は1952年です。"],
+      ["DSM-5の用語変更には本人や家族への過度な衝撃を和らげる配慮もある。", true, "第01章の背景解説通りです。"],
+      ["現在の日本では精神外科が第一選択の一般的治療である。", false, "薬物療法と心理療法の併用が主流です。"],
+      ["心理的要因には認知・感情・行動・発達・パーソナリティが含まれる。", true, "環境や家族歴は社会的要因です。"],
+      ["生活障害とは症状や疾患名そのものと完全に同一の意味である。", false, "日常生活上の困難を指して区別します。"],
+      ["専門家が新用語を使うことは現場への定着に重要である。", true, "誤認や偏見の低減につながります。"],
+      ["精神薬理学は神経伝達メカニズムの解明にも貢献する。", true, "第01章の記述通りです。"],
+      ["カウンセリングの見立ては医師の法的診断と同等の権限を持つ。", false, "診断・処方は医師のみが可能です。"],
+      ["侵襲性とは身体や脳に物理的介入を伴う性質を指す。", true, "薬物療法は非侵襲性です。"],
+      ["精神分析療法は1900年代初頭に確立された。", true, "第2の革命の核です。"],
+      ["精神疾患は生物学的・心理的・社会的要因が絡み合って生じる。", true, "多面的な理解が必要です。"],
+      ["就労スキルの改善や環境調整もリハビリテーションに含まれる。", true, "社会適応を支えます。"],
+      ["DSM-5はクライエント中心の医療で納得しやすさも重視した。", true, "用語改定の理由の1つです。"],
+      ["精神衛生学は予防・早期発見・社会復帰を中心とする。", true, "第01章の要点です。"]
+    ],
+    "第02章": [
+      ["DSM-5の診断基準は記述的診断と操作的診断を特徴とする。", true, "小テスト第1問準拠。"],
+      ["地域社会へ介入して支援・予防を行う分野はコミュニティ心理学である。", true, "小テスト第2問準拠。"],
+      ["日本の保健所の約90％以上がデイケアまたは準じたプログラムを取り入れている。", true, "小テスト第3問準拠。"],
+      ["身体も含む健康と疾病・障害への心理的過程を扱うのは健康心理学である。", true, "小テスト第4問準拠。"],
+      ["日本健康心理学会が設立された年は1987年である。", true, "小テスト第5問準拠。"],
+      ["DSM-5では精神疾患は22の疾患群に分類される。", true, "表1の分類数です。"],
+      ["統合失調症の主な原因説としてドーパミン分泌異常説がある。", true, "遺伝的要因も関与します。"],
+      ["統合失調症は主に40代後半〜60代前半に発症する。", false, "主に10代後半〜30代半ばです。"],
+      ["統合失調症の基準Cでは症状が少なくとも6ヶ月間持続する必要がある。", true, "基準Aの症状は1ヶ月以上です。"],
+      ["妄想・幻覚・支離滅裂な言動は陰性症状である。", false, "陽性症状です。感情の平板化などは陰性症状です。"],
+      ["病識の欠如とは自身が病気である自覚がない状態を指す。", true, "受診の遅れにつながります。"],
+      ["精神科デイケアは通常週4日以上・1日6時間前後の通院プログラムである。", true, "生活環境からの学習を促します。"],
+      ["妄想性障害の基準Aでは妄想が6ヶ月以上続く必要がある。", false, "1ヶ月以上です。"],
+      ["妄想性障害では妄想以外の日常生活に目立った問題がないことが多い。", true, "顕著な陰性症状は認められません。"],
+      ["DSM-5で色情型から変更された病型は被愛型である。", true, "5病型の1つです。"],
+      ["DSM-5では緊張病を独立した1疾患として分類している。", false, "他疾患や身体疾患に伴って起こる状態として扱います。"],
+      ["他者にとらされた姿勢を維持し続ける態度はカタレプシーである。", true, "緊張病の徴候です。"],
+      ["他者の言葉をオウム返しにするのは反響動作である。", false, "言葉は反響言語、行動は反響動作です。"],
+      ["DSM-5では統合失調症の5病型分類が削除された。", true, "推移や重複が多いためです。"],
+      ["躁病エピソードの最低持続期間は原則1週間である。", true, "軽躁病は4日間です。"],
+      ["基準Aが易怒性のみの場合、躁病・軽躁病の基準Bは4つ以上必要となる。", true, "通常は3つ以上です。"],
+      ["観念奔逸とは考えが次々とほとばしり出る状態である。", true, "躁状態で見られます。"],
+      ["抑うつエピソードでは9症状中5つ以上が同じ2週間に起きる必要がある。", true, "抑うつ気分または興味・喜びの減退が必須です。"],
+      ["双極Ⅰ型障害は軽躁病と抑うつを繰り返す。", false, "双極Ⅰ型は躁病＋抑うつ、Ⅱ型は軽躁病＋抑うつです。"],
+      ["気分循環性障害は成人で2年以上、未成年で1年以上続く。", true, "エピソード基準を満たさない波が続きます。"],
+      ["うつ病の主な原因としてセロトニンやノルアドレナリンの異常が挙げられる。", true, "薬物療法の標的です。"],
+      ["単一と反復を区別する間欠期間は2ヶ月以上である。", true, "基準を満たさない期間が必要です。"],
+      ["症状が軽減し見かけ上消滅した状態を寛解と呼ぶ。", true, "再発の可能性があるためです。"],
+      ["持続性抑うつ障害は成人で2年以上、未成年で1年以上続く。", true, "旧気分変調性障害などを統合しました。"],
+      ["DSM-5では気分障害が双極性障害群と抑うつ障害群に分かれた。", true, "DSM-IV-TRからの変更点です。"],
+      ["新型うつ病はDSM-5に正式な診断基準として掲載されている。", false, "掲載されていません。"],
+      ["パニック発作は数分以内にピークに達し13症状中4つ以上を伴う。", true, "予期されない発作と予期される発作があります。"],
+      ["DSM-5ではパニック症と広場恐怖症は独立した疾患である。", true, "両方満たす場合は併存診断です。"],
+      ["広場恐怖症は5状況中2つ以上で6ヶ月以上の不安・恐怖が必要である。", true, "公共交通機関や広い場所などです。"],
+      ["予期憂慮とはまだ起きていない出来事への過剰な不安・心配である。", true, "全般不安症などで見られます。"],
+      ["限局性恐怖症は30代以降に発症することが多い。", false, "10歳以前に発症することが多いです。"],
+      ["社交不安症の持続期間基準は6ヶ月以上である。", true, "旧称は社会恐怖です。"],
+      ["声を出さずに数を数える行為は強迫行為に含まれない。", false, "内的行動も強迫行為に含まれます。"],
+      ["強迫症の基準Bでは時間の浪費が1日1時間以上とされる。", true, "病識の程度による下位分類があります。"],
+      ["PTSDでは近親者や親しい友人の出来事を知ることも基準Aに入る。", true, "DSM-5で追記されました。"],
+      ["急性ストレス障害（ASD）は最短3日・最長1ヶ月以内に改善する。", true, "1ヶ月以上ならPTSDへ移行を検討します。"],
+      ["適応障害はストレッサー発生から3ヶ月以内に症状が出る。", true, "消去後は6ヶ月以上持続しません。"],
+      ["DSM-5で社会恐怖から変更された名称は社交不安症である。", true, "特定の恐怖症は限局性恐怖症です。"],
+      ["DSM-5では恐怖の過剰さの判断は本人の認識のみで行う。", false, "臨床家（精神科医）の判断で行います。"],
+      ["PTSDには認知行動療法・EMDR・薬物療法が有効とされる。", true, "表35の記載通りです。"],
+      ["緊張病の基準Aでは12項目中5つ以上が必要である。", false, "3つ以上です。"],
+      ["双極性障害の重症度には部分寛解や完全寛解も含まれる。", true, "5段階区分です。"],
+      ["心的外傷を再体験しているように感じる解離状態はフラッシュバックである。", true, "PTSDの代表症状です。"],
+      ["精神科デイケアではSSTや作業療法などが用いられる。", true, "社会的機能の改善に役立ちます。"],
+      ["妄想性障害の嫉妬型は自分が愛されているという妄想を中心とする。", false, "それは被愛型です。嫉妬型は不貞妄想です。"],
+      ["蝋屈症は他者の姿勢誘導に無反応・抵抗する状態である。", true, "緊張病の徴候です。"],
+      ["統合失調症では薬物療法とSST・CBTの併用が有効とされる。", true, "生活障害への支援が重要です。"],
+      ["DSM-5では奇異さのみが妄想性障害と統合失調症の絶対的境界である。", false, "DSM-5から奇異さによる鑑別基準は削除されました。"],
+      ["抑うつエピソードの重症度は心理検査と面接を総合して判断する。", true, "第02章の解説通りです。"],
+      ["広場恐怖症は1人きりの状況や避難困難な状況も含む。", true, "広い空間に限定されません。"]
+    ],
+    "第03章": [
+      ["19世紀末に児童心理学を創設したのはスタンレー・ホールである。", true, "小テスト第1問準拠。"],
+      ["対象物の永続性が獲得されるピアジェの段階は感覚運動期である。", true, "小テスト第2問準拠。"],
+      ["エリクソンの発達理論における発達段階は8つである。", true, "小テスト第3問準拠。"],
+      ["アカゲザルの代理母親人形実験を行ったのはハリー・ハーロウである。", true, "小テスト第4問準拠。"],
+      ["愛着安定性を評価する実験手法はストレンジ・シチュエーション法である。", true, "小テスト第5問準拠。"],
+      ["人間と動物の発達過程を比較する研究法は比較行動学（エソロジー）である。", true, "第03章の解説通りです。"],
+      ["生涯発達心理学は胎児期から老年期までを対象とする。", true, "全生涯の発達を扱います。"],
+      ["経験に基づく認知的枠組みをスキーマという。", true, "同化と調節で変化します。"],
+      ["新しい経験に合わせてスキーマを修正することを同化という。", false, "修正は調節、取り込みは同化です。"],
+      ["同化と調節のバランスが取れた状態を均衡化という。", true, "認知発達の原動力です。"],
+      ["ピアジェの4段階は感覚運動期→前操作期→具体的操作期→形式的操作期の順である。", true, "年齢目安とともに押さえます。"],
+      ["前操作期では質量保存の概念が完全に理解できる。", false, "具体的操作期（7〜11歳頃）に理解できます。"],
+      ["自己中心性とは単なるわがままや利己主義を指す。", false, "他者も同じ視点で知覚していると思い込む状態です。"],
+      ["仮説や推論を用いた抽象的思考は形式的操作期に見られる。", true, "11歳頃以降です。"],
+      ["乳児期の発達課題は基本的信頼―基本的不信である。", true, "基礎的活力は希望です。"],
+      ["学齢期の発達課題は勤勉―劣等感、基礎的活力は適格感である。", true, "第03章表2の通りです。"],
+      ["青年期の発達課題は自我同一性獲得―拡散である。", true, "基礎的活力は忠誠です。"],
+      ["大人になるまでの猶予期間を心理社会的モラトリアムという。", true, "エリクソンの概念です。"],
+      ["成人期の発達課題は生産性―停滞である。", true, "成熟期は自我統合―絶望です。"],
+      ["ハーロウの実験では柔らかさや暖かさの重要性が示唆された。", true, "ミルクの有無にかかわらず布製人形に接触しました。"],
+      ["代理母親人形のみで育ったサルは群れでも問題なく適応した。", false, "仲間との関わりが欠けると適応が困難になります。"],
+      ["安全基地の概念を提唱したのはジョン・ボウルビィである。", true, "愛着理論の中心概念です。"],
+      ["ストレンジ・シチュエーション法で確認される愛着タイプは4つである。", true, "安定型・回避型・両価型・無秩序型です。"],
+      ["再会時に母親を避けたり無視したりするのは回避型である。", true, "不安定愛着型の1つです。"],
+      ["抱き上げようとすると泣き、離そうとすると怒るのは両価型である。", true, "愛着と抵抗が混在します。"],
+      ["無秩序型は虐待や養育者の精神疾患と関連しやすい。", true, "矛盾した反応が見られます。"],
+      ["愛着タイプの傾向には社会・文化的影響も関係する。", true, "国別比較でも差が見られます。"],
+      ["早期児童期の発達課題は自律性―恥と疑惑である。", true, "基礎的活力は意志力です。"],
+      ["具体的操作期は抽象的事象のみを扱う。", false, "具体的な事象の操作が中心です。"],
+      ["ボウルビィの愛着第4段階では身体的接近を常に必要としなくなる。", true, "内的表象が発達します。"],
+      ["人見知りは特定の愛着対象と他者を区別できる証拠である。", true, "愛着発達の指標です。"],
+      ["ピアジェは認知発達、エリクソンはパーソナリティ発達を扱った。", true, "両者の違いを押さえます。"],
+      ["安定愛着型では母親が戻ると安心感や接近を示す。", true, "探索行動の基盤です。"],
+      ["学校教育は具体的操作期の認知発達に影響を及ぼすことがある。", true, "第03章の補足通りです。"],
+      ["遺伝要因は細かな個人的発達、環境要因は基本的発達に関わる。", false, "逆です。遺伝が基本的発達、環境が細かな発達です。"],
+      ["遊戯期の発達課題は自発性―罪悪感である。", true, "基礎的活力は目的性です。"],
+      ["初期成人期の発達課題は親密さ―孤独である。", true, "基礎的活力は愛です。"],
+      ["成熟期の基礎的活力は英知である。", true, "自我統合―絶望に対応します。"],
+      ["調節優位を模倣、同化優位を遊びと呼ぶ。", true, "ピアジェの理論です。"],
+      ["比較文化的研究は普遍性と文化差を検討するために用いられる。", true, "研究方法論の1つです。"]
+    ],
+    "第04章": [
+      ["自閉性障害やアスペルガー障害などを統合した疾患群は自閉スペクトラム症である。", true, "小テスト第1問準拠。"],
+      ["神経発達症の支援では環境調整や行動療法などが活用される。", true, "小テスト第2問準拠。"],
+      ["読み・書き・算数の困難を示す神経発達症は限局性学習症である。", true, "小テスト第3問準拠。"],
+      ["神経性やせ症の適正体重や重症度判定の参考指標はBMIである。", true, "小テスト第4問準拠。"],
+      ["A群パーソナリティ障害には猜疑性・シゾイド・統合失調型が含まれる。", true, "小テスト第5問準拠。"],
+      ["神経発達症は発症よりも発見（確認）という捉え方が適切である。", true, "先天的特性のためです。"],
+      ["自閉スペクトラム症の重症度レベルはレベル1〜3の3段階である。", true, "コミュニケーションと行動の2側面から評価します。"],
+      ["AD/HDの基準Aで17歳以上は5つ以上が6ヶ月以上持続する。", true, "17歳未満は6つ以上です。"],
+      ["AD/HDの症状は18歳以降に初めて存在していればよい。", false, "12歳になる前から存在することが基準です。"],
+      ["AD/HDの下位分類は混合・不注意優勢・多動／衝動優勢の3つである。", true, "表6の通りです。"],
+      ["限局性学習症は知的能力障害（IQ70±5以下）と同一である。", false, "明確に区別されます。"],
+      ["DSM-5で発達障害は神経発達症、学習障害は限局性学習症に変更された。", true, "DSM-IV-TRからの変更点です。"],
+      ["BMIの計算式は体重(kg)÷身長(m)²である。", true, "適正体重は18.5以上25未満です。"],
+      ["神経性やせ症の下位分類は摂食制限型と過食／排出型の2つである。", true, "過去3ヶ月間の行動で分けます。"],
+      ["神経性やせ症の最重度はBMI 15kg/m²未満である。", true, "軽度は17以上です。"],
+      ["神経性過食症の重症度は不適切な代償行動の頻度で規定される。", true, "神経性やせ症のBMIと対比されます。"],
+      ["不眠障害は週3夜以上・3ヶ月以上持続することが基準となる。", true, "一時性と持続性があります。"],
+      ["過眠障害は睡眠時間が7時間以上でも過剰な眠気が生じる場合がある。", true, "週3回以上・3ヶ月以上が目安です。"],
+      ["睡眠中の脳波や呼吸などを測定するのはポリソムノグラフィである。", true, "睡眠－覚醒障害群の評価に用います。"],
+      ["ナルコレプシーでは情動性脱力発作やヒポクレチン欠乏が見られる。", true, "入眠直後にレム睡眠になることもあります。"],
+      ["中枢性睡眠時無呼吸は気道の肥満による物理的閉塞のみが原因である。", false, "脳幹の呼吸制御異常によるものです。"],
+      ["概日リズム睡眠－覚醒障害群には睡眠相後退型や交代勤務型が含まれる。", true, "5病型があります。"],
+      ["ノンレム睡眠からの覚醒障害では夢の詳細を鮮明に覚えている。", false, "覚醒後の想起は乏しいです。"],
+      ["レム睡眠行動障害ではレム睡眠時の筋緊張消失が認められないことがある。", true, "発声や複雑な運動を伴います。"],
+      ["パーソナリティ障害群はA・B・Cの3クラスター、計10疾患である。", true, "青年期〜成人期早期に確認されます。"],
+      ["猜疑性パーソナリティ障害では持続的妄想は認められない。", true, "他者への不信・疑い深さが中心です。"],
+      ["シゾイドパーソナリティ障害は社会的離脱や感情表現の乏しさが特徴である。", true, "基準Aの7項目中4つ以上です。"],
+      ["統合失調型はDSM-5で統合失調症スペクトラムとの関連が示された。", true, "基準Aの9項目中5つ以上です。"],
+      ["B群には反社会性・境界性・演技性・自己愛性が含まれる。", true, "感情面の混乱や対人トラブルが目立ちます。"],
+      ["反社会性パーソナリティ障害は15歳以前の素行症なく18歳以下に診断できる。", false, "原則18歳以下には診断しません。"],
+      ["境界性では理想化とこき下ろしの往復や見捨てられ不安が見られる。", true, "自傷・自殺行動にも注意が必要です。"],
+      ["演技性は過度な感情表現と注目欲求が特徴である。", true, "5項目以上で示されます。"],
+      ["自己愛性は誇大性・賛美欲求・共感性の欠如が特徴である。", true, "5項目以上で示されます。"],
+      ["C群には回避性・依存性・強迫性が含まれる。", true, "不安や恐怖が強い傾向があります。"],
+      ["強迫性パーソナリティ障害では目的を損なう完璧主義が見られる。", true, "8項目中4つ以上です。"],
+      ["支援ではドロップアウトを防ぎ関係継続を図ることが重要である。", true, "30〜50代で軽快する例もあります。"],
+      ["DSM-5で性同一性障害は性別違和に変更された。", true, "DSM-IV-TRからの変更点です。"],
+      ["カウンセラーが当事者に〇〇障害ですと告げることは適切である。", false, "診断に類する行為であり禁止です。"],
+      ["過食・排出行動に伴う胃酸や吐きダコが見られることがある。", true, "身体的徴候の1つです。"],
+      ["早朝覚醒とはベッドに入ってから眠れない状態を指す。", false, "それは入眠困難です。"],
+      ["依存性は他者への従属や分離への不安を特徴とする。", true, "8項目中5つ以上です。"],
+      ["大人の発達障害とは成人後に新たに発症したという意味である。", false, "軽度で見過ごされていた特性が顕在化する例を指します。"],
+      ["AD/HDの症状は発達過程に伴って変化することがある。", true, "成人期には落ち着きのなさとして現れます。"],
+      ["神経性過食症の過食は抑制できない大量摂取で規定される。", true, "週平均1回以上・3ヶ月間です。"],
+      ["DSM-5で神経性無食欲症は神経性やせ症に変更された。", true, "神経性大食症は神経性過食症です。"],
+      ["睡眠相前進型では早朝覚醒や日中の眠気が主症状となる。", true, "概日リズム睡眠－覚醒障害群の1つです。"],
+      ["回避性は社交不安症などの不安症群と併発しやすい。", true, "第04章の解説通りです。"],
+      ["ノンレム睡眠からの覚醒障害は睡眠の後半に集中する。", false, "最初の3分の1で生起することが多いです。"],
+      ["DSM-5では〇〇人格障害から〇〇パーソナリティ障害へ統一された。", true, "表52の通りです。"],
+      ["睡眠時無呼吸低呼吸の重症度はポリソムノグラフィで区分される。", true, "1時間あたり5回以上などが基準です。"]
+    ],
+    "第05章": [
+      ["前兆のある片頭痛で20〜30分前に現れるジグザグ形の暗点は閃輝暗点である。", true, "小テスト第1問準拠。"],
+      ["心理社会的ストレスで37℃以上の発熱が生じる病態は心因性発熱である。", true, "小テスト第2問準拠。"],
+      ["日本のメタボリックシンドローム該当者・予備群は1000万人以上と想定される。", true, "小テスト第3問準拠。"],
+      ["心気症はDSM-5において病気不安症と呼ばれている。", true, "小テスト第4問準拠。"],
+      ["遺伝的要素が強く徐々に進行する認知症はアルツハイマー型認知症である。", true, "小テスト第5問準拠。"],
+      ["片頭痛は男性よりも女性の方が約4倍多い。", true, "成人の約8.4%に認められます。"],
+      ["抜毛症は自然に脱毛する円形脱毛症と同一である。", false, "自分で毛髪を抜く抜毛症は強迫症関連群です。"],
+      ["心因性発熱では感染症と同様にCRPが著しく上昇する。", false, "炎症マーカー上昇は認められません。"],
+      ["心身症としての口臭症では存在しない口臭への認知修正が重要である。", true, "回避行動の学習が背景にあります。"],
+      ["顎関節症の最大開口域で40mm以上は障害なし、29mm以下は重度障害である。", true, "35〜39mmは軽度、30〜34mmは中等度です。"],
+      ["歯ぎしりを繰り返す状態はブラキシズムと呼ばれる。", true, "覚醒時・睡眠時を問わず起こります。"],
+      ["メタボリックシンドロームの腹囲基準は男性85cm以上・女性90cm以上である。", true, "内臓脂肪面積は男女とも100cm²以上です。"],
+      ["思春期に多いのは起立性調節障害、18歳以上に多いのは起立性低血圧である。", true, "起立失調症候群の対比です。"],
+      ["SSRIやSNRIは従来の抗うつ薬より起立性低血圧が少ない。", true, "交感神経への副作用が少ないためです。"],
+      ["慢性疲労症候群（CFS）は症状が6ヶ月以上持続する必要がある。", true, "労作後の倦怠感などが含まれます。"],
+      ["成人以降にCFSを発症し元の状態に戻れる割合は10%以下と報告される。", true, "小児期発症例より予後が厳しい傾向です。"],
+      ["病気不安症のクライエントは受診を回避することはない。", false, "受診・検査を繰り返す群と回避する群があります。"],
+      ["認知症はDSM-5の神経認知障害群に区分される。", true, "せん妄のみで説明されません。"],
+      ["食事や更衣が困難な認知症の重症度は中等度である。", true, "完全依存は重度です。"],
+      ["前頭側頭型認知症では初期に記憶・学習機能が比較的保たれる。", true, "共感性欠如や食行動変化が目立ちます。"],
+      ["レビー小体型認知症では幻視やパーキンソニズムが見られる。", true, "レム睡眠行動障害も伴います。"],
+      ["血管性認知症は脳内出血や脳梗塞と関連して発症する。", true, "実行機能障害が顕著になります。"],
+      ["メタボリックシンドロームは薬物のみで根本解決し生活改善は不要である。", false, "食事・運動などの行動療法が不可欠です。"],
+      ["心拍変動解析ではうつ病患者は自律神経機能が低下している傾向がある。", true, "第05章の解説通りです。"],
+      ["立位よりも仰臥位の方が血圧が高くなる。", false, "重力に逆らうため立位の方が高くなります。"]
+    ],
+    "第06章": [
+      ["ノルトリプチリン（ノリトレン）は抗うつ薬に分類される。", true, "小テスト第1問準拠。ノルアドレナリン分泌を増強します[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)。"],
+      ["ジアゼパム（セルシン／ホリゾン）は抗不安薬に分類される。", true, "小テスト第2問準拠。GABA抑制作用を増強します[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)。"],
+      ["クロザピン（クロザリル）は抗精神病薬に分類される。", true, "小テスト第3問準拠。ドーパミン・セロトニン受容体を遮断します[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span)。"],
+      ["ゾルピデム（マイスリー）は睡眠薬に分類される。", true, "小テスト第4問準拠。中途覚醒や早朝覚醒に効果を示します[span_16](start_span)[span_16](end_span)[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span)。"],
+      ["リバスチグミン（イクセロン／リバスタッチ）は認知症治療薬である。", true, "小テスト第5問準拠。アセチルコリンエステラーゼを阻害します[span_19](start_span)[span_19](end_span)[span_20](start_span)[span_20](end_span)[span_21](start_span)[span_21](end_span)。"],
+      ["γアミノ酪酸（GABA）は不安を鎮静化させたり睡眠を促進したりする。", true, "第06章冒頭の神経伝達物質の概要通りです[span_22](start_span)[span_22](end_span)。"],
+      ["再取り込み阻害はシナプス間隙の神経伝達物質濃度を相対的に高める。", true, "症状改善効果につながります[span_23](start_span)[span_23](end_span)。"],
+      ["セルトラリン（ジェイゾロフト）やパロキセチン（パキシル）は抗うつ薬である。", true, "表2の代表例です[span_24](start_span)[span_24](end_span)。"],
+      ["ミルタザピン（リフレックス／レメロン）は抗不安薬である。", false, "抗うつ薬（表1）です[span_25](start_span)[span_25](end_span)。"],
+      ["アルプラゾラム（コンスタン／ソラナックス）は抗不安薬である。", true, "GABA抑制作用を増強します[span_26](start_span)[span_26](end_span)。"],
+      ["アリピプラゾール（エビリファイ）やリスペリドンは抗精神病薬である。", true, "表4の代表例です[span_27](start_span)[span_27](end_span)。"],
+      ["エスゾピクロン（ルネスタ）やラメルテオン（ロゼレム）は睡眠薬である。", true, "表5の代表例です[span_28](start_span)[span_28](end_span)。"],
+      ["ドネペジル（アリセプト）やメマンチン（メマリー）は認知症治療薬である。", true, "表6の代表例です[span_29](start_span)[span_29](end_span)。"],
+      ["リチウム（リーマス）やバルプロ酸はその他の向精神薬に分類される。", true, "表7の代表例です[span_30](start_span)[span_30](end_span)。"],
+      ["抗コリン作用はSSRIやSNRIで三環系より起こりやすい。", false, "再取り込み阻害薬は抗コリン作用が少ないです[span_31](start_span)[span_31](end_span)。"],
+      ["抗うつ薬中断症候群は1ヶ月以上継続後の中断・減量で起こり得る。", true, "服用再開や変更で軽減されます[span_32](start_span)[span_32](end_span)。"],
+      ["錐体外路症状にはパーキンソニズム・アカシジア・ジストニアがある。", true, "主に抗精神病薬で注意が必要です[span_33](start_span)[span_33](end_span)。"],
+      ["悪性症候群は発熱・筋硬直・発汗・頻脈などを伴う重篤な副作用である。", true, "第06章の副作用解説通りです[span_34](start_span)[span_34](end_span)。"],
+      ["医薬品誘発性姿勢振戦は抗うつ薬やリチウム、バルプロ酸で起こり得る。", true, "姿勢維持時の細かな振戦です[span_35](start_span)[span_35](end_span)。"],
+      ["心理カウンセラーは処方権限を持たないが副作用の知識も必須である。", true, "医師との連携に重要です[span_36](start_span)[span_36](end_span)。"],
+      ["メチルフェニデート（リタリン／コンサータ）は表5の睡眠薬欄に掲載される。", true, "ナルコレプシーやAD/HDに用いられます[span_37](start_span)[span_37](end_span)。"],
+      ["ヒドロキシジン（アタラックス）はヒスタミン受容体を遮断する抗不安薬である。", true, "表3の記載通りです[span_38](start_span)[span_38](end_span)。"],
+      ["アトモキセチン（ストラテラ）はノルエピネフリンの再取り込みを阻害する。", true, "AD/HDなどに効果を示します[span_39](start_span)[span_39](end_span)。"],
+      ["アセチルコリンは意識・記憶・覚醒・睡眠に関連する。", true, "第06章の表の通りです[span_40](start_span)[span_40](end_span)。"],
+      ["バレニクリン（チャンピックス）はニコチン依存に効果を示す。", true, "その他の向精神薬（表7）です[span_41](start_span)[span_41](end_span)。"]
+    ]
+  };
+
+  const QUESTIONS = [];
+  let seq = 1;
+  CHAPTERS.forEach(function (ch) {
+    RAW_CHAPTER_ITEMS[ch.id].forEach(function (item) {
+      QUESTIONS.push({ id: seq++, ch: ch.id, q: item[0], a: item[1], exp: item[2] });
+    });
+  });
+
+  const STORAGE_KEY = "kokoro_02_1_ox_v1";
+  let stats = { answered: 0, correct: 0, mastered: [], wrong: [] };
+  let session = [];
+  let idx = 0;
+  let results = [];
+
+  function loadStats() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (s) {
+        stats.answered = Number(s.answered) || 0;
+        stats.correct = Number(s.correct) || 0;
+        stats.mastered = Array.isArray(s.mastered) ? s.mastered : [];
+        stats.wrong = Array.isArray(s.wrong) ? s.wrong : [];
+      }
+    } catch (e) {}
+  }
+  function saveStats() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stats)); } catch (e) {}
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function renderHome() {
+    document.getElementById("home-view").classList.remove("hidden");
+    document.getElementById("quiz-view").classList.add("hidden");
+    document.getElementById("result-view").classList.add("hidden");
+
+    const rate = stats.answered ? Math.round((stats.correct / stats.answered) * 100) : 0;
+    const masteryRate = Math.round((stats.mastered.length / QUESTIONS.length) * 100);
+
+    document.getElementById("kpi-answered").innerHTML = stats.answered + "<span>問</span>";
+    document.getElementById("kpi-rate").innerHTML = rate + "<span>%</span>";
+    document.getElementById("kpi-wrong").innerHTML = stats.wrong.length + "<span>問</span>";
+    document.getElementById("mastery-chip").textContent = "習得率 " + masteryRate + "%（" + stats.mastered.length + "/" + QUESTIONS.length + "）";
+
+    const grid = document.getElementById("chapter-grid");
+    grid.innerHTML = "";
+    CHAPTERS.forEach(function (ch) {
+      const pool = QUESTIONS.filter(function (q) { return q.ch === ch.id; });
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chapter-btn";
+      btn.innerHTML = '<span class="chapter-name">' + ch.label + '</span><span class="chapter-pill">全' + pool.length + '問</span>';
+      btn.addEventListener("click", function () { startSession(shuffle(pool)); });
+      grid.appendChild(btn);
+    });
+
+    const revBtn = document.getElementById("review-btn");
+    if (stats.wrong.length > 0) {
+      revBtn.disabled = false;
+      revBtn.textContent = "誤答を復習（" + stats.wrong.length + "問）";
+    } else {
+      revBtn.disabled = true;
+      revBtn.textContent = "誤答はありません";
+    }
+  }
+
+  function startSession(list) {
+    session = list;
+    idx = 0;
+    results = [];
+    document.getElementById("home-view").classList.add("hidden");
+    document.getElementById("result-view").classList.add("hidden");
+    document.getElementById("quiz-view").classList.remove("hidden");
+    showQuestion();
+  }
+
+  function showQuestion() {
+    const q = session[idx];
+    document.getElementById("q-ch").textContent = q.ch + " #" + q.id;
+    document.getElementById("q-num").textContent = (idx + 1) + " / " + session.length;
+    document.getElementById("q-bar").style.width = ((idx / session.length) * 100) + "%";
+    document.getElementById("q-text").textContent = q.q;
+    document.getElementById("btn-o").disabled = false;
+    document.getElementById("btn-x").disabled = false;
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("next-btn").classList.add("hidden");
+    document.getElementById("next-btn").textContent = (idx + 1 === session.length) ? "結果を見る" : "次の問題へ";
+  }
+
+  function answer(userA) {
+    const q = session[idx];
+    const ok = (userA === q.a);
+    document.getElementById("btn-o").disabled = true;
+    document.getElementById("btn-x").disabled = true;
+
+    stats.answered += 1;
+    if (ok) {
+      stats.correct += 1;
+      if (stats.mastered.indexOf(q.id) === -1) stats.mastered.push(q.id);
+      stats.wrong = stats.wrong.filter(function (id) { return id !== q.id; });
+    } else if (stats.wrong.indexOf(q.id) === -1) {
+      stats.wrong.push(q.id);
+    }
+    saveStats();
+
+    results.push({ q: q, ok: ok });
+    const fb = document.getElementById("feedback");
+    fb.className = "feedback " + (ok ? "ok" : "ng");
+    fb.style.display = "block";
+    document.getElementById("fb-title").textContent = ok ? "正解！（答え：" + (q.a ? "◯" : "×") + "）" : "不正解…（正解は：" + (q.a ? "◯" : "×") + "）";
+    document.getElementById("fb-exp").textContent = q.exp;
+    document.getElementById("q-bar").style.width = (((idx + 1) / session.length) * 100) + "%";
+    document.getElementById("next-btn").classList.remove("hidden");
+  }
+
+  function showResult() {
+    document.getElementById("quiz-view").classList.add("hidden");
+    document.getElementById("result-view").classList.remove("hidden");
+    const okCount = results.filter(function (r) { return r.ok; }).length;
+    const rate = results.length ? Math.round((okCount / results.length) * 100) : 0;
+    document.getElementById("res-score").textContent = okCount + " / " + results.length;
+    document.getElementById("res-rate").textContent = "正答率 " + rate + "%";
+
+    const list = document.getElementById("res-list");
+    list.innerHTML = "";
+    results.forEach(function (r, i) {
+      const div = document.createElement("div");
+      div.className = "result-item";
+      div.innerHTML =
+        '<strong style="color:' + (r.ok ? 'var(--ok)' : 'var(--ng)') + ';">' + (r.ok ? '【正解】' : '【不正解】') + '</strong> ' +
+        '第' + (i + 1) + '問（' + r.q.ch + ' / 正解：' + (r.q.a ? '◯' : '×') + '）<br>' +
+        r.q.q + '<div style="color:var(--muted); font-size:0.82rem; margin-top:2px;">' + r.q.exp + '</div>';
+      list.appendChild(div);
+    });
+  }
+
+  document.querySelectorAll(".rand-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const count = Number(btn.dataset.count) || 20;
+      startSession(shuffle(QUESTIONS).slice(0, count));
+    });
+  });
+  document.getElementById("review-btn").addEventListener("click", function () {
+    const pool = QUESTIONS.filter(function (q) { return stats.wrong.indexOf(q.id) !== -1; });
+    if (pool.length) startSession(shuffle(pool));
+  });
+  document.getElementById("btn-o").addEventListener("click", function () { answer(true); });
+  document.getElementById("btn-x").addEventListener("click", function () { answer(false); });
+  document.getElementById("next-btn").addEventListener("click", function () {
+    idx += 1;
+    if (idx < session.length) showQuestion(); else showResult();
+  });
+  document.getElementById("home-btn").addEventListener("click", renderHome);
+  document.getElementById("res-home-btn").addEventListener("click", renderHome);
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    if (!confirm("学習履歴・誤答データをリセットしますか？")) return;
+    stats = { answered: 0, correct: 0, mastered: [], wrong: [] };
+    saveStats();
+    renderHome();
+  });
+
+  loadStats();
+  renderHome();
+})();
+</script>
+</body>
+</html>
